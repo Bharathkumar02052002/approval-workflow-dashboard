@@ -1,0 +1,76 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Create request</p>
+    <h2>New approval request</h2>
+  </div>
+  <a routerLink="/requests">Back to list</a>
+</section>
+
+<form class="form-card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="field-grid">
+    <label>
+      <span>Request title</span>
+      <input type="text" formControlName="title" placeholder="Ex: API monitoring renewal" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <small>Enter a clear title with at least 6 characters.</small>
+      }
+    </label>
+
+    <label>
+      <span>Requester</span>
+      <input type="text" formControlName="requester" placeholder="Your name" />
+    </label>
+
+    <label>
+      <span>Department</span>
+      <input type="text" formControlName="department" placeholder="Frontend, Product, Finance..." />
+    </label>
+
+    <label>
+      <span>Amount</span>
+      <input type="number" formControlName="amount" min="1000" />
+    </label>
+
+    <label>
+      <span>Category</span>
+      <input type="text" formControlName="category" placeholder="Software, Travel, Vendor..." />
+    </label>
+
+    <label>
+      <span>Priority</span>
+      <select formControlName="priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Approver</span>
+      <input type="text" formControlName="approver" placeholder="Manager or finance approver" />
+    </label>
+
+    <label>
+      <span>Due date</span>
+      <input type="date" formControlName="dueDate" />
+    </label>
+  </div>
+
+  <label class="full-width">
+    <span>Description</span>
+    <textarea
+      rows="6"
+      formControlName="description"
+      placeholder="Explain why the request is needed and what outcome it supports."
+    ></textarea>
+    @if (form.controls.description.touched && form.controls.description.invalid) {
+      <small>Provide enough detail for a reviewer to understand the request.</small>
+    }
+  </label>
+
+  <div class="actions">
+    <button type="button" class="ghost" routerLink="/requests">Cancel</button>
+    <button type="submit" class="primary">Submit request</button>
+  </div>
+</form>

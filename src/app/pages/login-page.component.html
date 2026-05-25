@@ -1,0 +1,26 @@
+<main class="login-page">
+  <section class="hero">
+    <p class="eyebrow">Demo access</p>
+    <h1>Approval Workflow Dashboard</h1>
+    <p class="lede">
+      Sign in with one of the demo roles below to open the dashboard and request
+      screens.
+    </p>
+  </section>
+
+  <section class="role-grid">
+    @for (user of roles; track user.email) {
+      <article class="role-card">
+        <div class="card-top">
+          <div class="avatar">{{ user.initials }}</div>
+          <div>
+            <p class="role">{{ user.role }}</p>
+            <h2>{{ user.name }}</h2>
+          </div>
+        </div>
+        <p>{{ summaryFor(user) }}</p>
+        <button type="button" (click)="loginAs(user.role)">Continue as {{ user.role }}</button>
+      </article>
+    }
+  </section>
+</main>

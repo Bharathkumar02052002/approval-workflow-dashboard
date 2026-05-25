@@ -1,0 +1,36 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <p>Approval Workflow</p>
+      <span>Internal request tracking</span>
+    </div>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/requests" routerLinkActive="active">Requests</a>
+      <a routerLink="/requests/new" routerLinkActive="active">Create Request</a>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Approval workflow system</p>
+        <h1>Enterprise Request Management</h1>
+      </div>
+
+      <div class="user-block">
+        <div class="avatar">{{ auth.currentUser()?.initials }}</div>
+        <div>
+          <strong>{{ auth.currentUser()?.name }}</strong>
+          <span>{{ auth.currentUser()?.role }}</span>
+        </div>
+        <button type="button" (click)="logout()">Sign out</button>
+      </div>
+    </header>
+
+    <main class="page-slot">
+      <ng-content />
+    </main>
+  </div>
+</div>

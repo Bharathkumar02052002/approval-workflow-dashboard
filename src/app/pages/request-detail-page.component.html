@@ -1,0 +1,81 @@
+@if (request(); as item) {
+  <section class="detail-hero">
+    <div>
+      <p class="eyebrow">Request details</p>
+      <h2>{{ item.title }}</h2>
+      <p class="meta">{{ item.id }} | {{ item.department }} | {{ item.category }}</p>
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="review" (click)="markInReview()">Mark In Review</button>
+      <button type="button" class="approve" (click)="approve()">Approve</button>
+      <button type="button" class="reject" (click)="reject()">Reject</button>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <h3>Request summary</h3>
+      <dl>
+        <div>
+          <dt>Status</dt>
+          <dd>{{ item.status }}</dd>
+        </div>
+        <div>
+          <dt>Priority</dt>
+          <dd>{{ item.priority }}</dd>
+        </div>
+        <div>
+          <dt>Amount</dt>
+          <dd>{{ item.amount | currency: 'INR' : 'symbol' : '1.0-0' }}</dd>
+        </div>
+        <div>
+          <dt>Approver</dt>
+          <dd>{{ item.approver }}</dd>
+        </div>
+        <div>
+          <dt>Submitted</dt>
+          <dd>{{ item.submittedOn | date: 'dd MMM yyyy' }}</dd>
+        </div>
+        <div>
+          <dt>Due date</dt>
+          <dd>{{ item.dueDate | date: 'dd MMM yyyy' }}</dd>
+        </div>
+      </dl>
+      <p class="description">{{ item.description }}</p>
+    </article>
+
+    <article class="panel">
+      <h3>Current workflow step</h3>
+      <div class="step-card">
+        <strong>{{ item.currentStep }}</strong>
+        <p>Latest state for this request based on the selected approval action.</p>
+      </div>
+
+      <a routerLink="/requests">Back to request list</a>
+    </article>
+  </section>
+
+  <section class="panel timeline">
+    <h3>Activity timeline</h3>
+
+    <div class="timeline-list">
+      @for (comment of item.comments; track comment.createdOn + comment.author + comment.message) {
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div>
+            <strong>{{ comment.author }}</strong>
+            <span>{{ comment.createdOn | date: 'dd MMM yyyy' }}</span>
+            <p>{{ comment.message }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="empty-panel">
+    <h2>Request not found</h2>
+    <p>The selected request is not available.</p>
+    <a routerLink="/requests">Return to requests</a>
+  </section>
+}

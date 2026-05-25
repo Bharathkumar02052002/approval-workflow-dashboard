@@ -1,0 +1,65 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Request queue</p>
+    <h2>All approval requests</h2>
+  </div>
+  <a routerLink="/requests/new">New request</a>
+</section>
+
+<section class="toolbar">
+  <input
+    type="search"
+    placeholder="Search by id, title, requester, or approver"
+    [ngModel]="searchTerm()"
+    (ngModelChange)="searchTerm.set($event)"
+  />
+
+  <div class="filters">
+    @for (filter of filters; track filter) {
+      <button
+        type="button"
+        [class.active]="activeFilter() === filter"
+        (click)="activeFilter.set(filter)"
+      >
+        {{ filter }}
+      </button>
+    }
+  </div>
+</section>
+
+<section class="table-card">
+  <div class="table-header">
+    <span>Request</span>
+    <span>Requester</span>
+    <span>Amount</span>
+    <span>Status</span>
+    <span>Due date</span>
+    <span></span>
+  </div>
+
+  @for (item of filteredRequests(); track item.id) {
+    <div class="table-row">
+      <div>
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.id }} · {{ item.department }}</span>
+      </div>
+      <div>
+        <strong>{{ item.requester }}</strong>
+        <span>{{ item.approver }}</span>
+      </div>
+      <div>{{ item.amount | currency: 'INR' : 'symbol' : '1.0-0' }}</div>
+      <div>
+        <span class="status">{{ item.status }}</span>
+      </div>
+      <div>{{ item.dueDate | date: 'dd MMM yyyy' }}</div>
+      <div class="actions">
+        <a [routerLink]="['/requests', item.id]">View</a>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <h3>No requests match your filters.</h3>
+      <p>Try a different search term or reset the status filter.</p>
+    </div>
+  }
+</section>

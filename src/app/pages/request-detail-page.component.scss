@@ -1,0 +1,168 @@
+.detail-hero,
+.panel,
+.empty-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 19, 30, 0.82);
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: #f4bc74;
+}
+
+h2,
+h3,
+strong,
+dd {
+  color: #f7fbff;
+}
+
+h2 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.meta,
+.description,
+dt,
+.step-card p,
+.timeline-item span,
+.timeline-item p,
+.empty-panel p {
+  color: rgba(236, 242, 247, 0.74);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: start;
+  flex-wrap: wrap;
+}
+
+button,
+.panel a,
+.empty-panel a {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.review {
+  background: rgba(116, 182, 255, 0.16);
+  color: #74c1ff;
+}
+
+.approve {
+  background: rgba(127, 224, 163, 0.16);
+  color: #7fe0a3;
+}
+
+.reject {
+  background: rgba(255, 139, 145, 0.16);
+  color: #ff8b91;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panel {
+  padding: 1.4rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin: 1rem 0 0;
+}
+
+dt,
+dd {
+  margin: 0;
+}
+
+dd {
+  margin-top: 0.2rem;
+}
+
+.description {
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+.step-card {
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.panel a,
+.empty-panel a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  background: #f4bc74;
+  color: #132739;
+  font-weight: 700;
+}
+
+.timeline {
+  margin-top: 1rem;
+}
+
+.timeline-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 0.8rem;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: #74c1ff;
+}
+
+.timeline-item span {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.empty-panel {
+  padding: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .detail-hero,
+  .detail-grid,
+  dl {
+    grid-template-columns: 1fr;
+  }
+}

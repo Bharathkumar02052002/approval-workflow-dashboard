@@ -1,0 +1,190 @@
+.page-grid,
+.summary-grid,
+.content-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.page-grid {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.hero-card,
+.metric,
+.panel,
+.focus-card {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 19, 30, 0.82);
+}
+
+.hero-card {
+  padding: 1.6rem;
+  background:
+    radial-gradient(circle at top left, rgba(116, 182, 255, 0.2), transparent 36%),
+    linear-gradient(135deg, rgba(11, 23, 35, 0.96), rgba(19, 43, 63, 0.9));
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: #f4bc74;
+}
+
+h2,
+h3,
+strong {
+  color: #f7fbff;
+}
+
+h2 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.summary {
+  margin: 0.9rem 0 0;
+  max-width: 52ch;
+  color: rgba(236, 242, 247, 0.78);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.hero-actions a,
+.panel-header a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+}
+
+.hero-actions a:first-child,
+.panel-header a {
+  background: #f4bc74;
+  color: #132739;
+}
+
+.hero-actions a:last-child {
+  background: rgba(255, 255, 255, 0.08);
+  color: #edf3f8;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metric {
+  padding: 1.2rem;
+}
+
+.metric p,
+.request-row span,
+.focus-card p,
+.focus-card small {
+  color: rgba(236, 242, 247, 0.72);
+}
+
+.metric strong {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 2rem;
+}
+
+.metric[data-tone='amber'] strong {
+  color: #f4bc74;
+}
+
+.metric[data-tone='blue'] strong {
+  color: #74c1ff;
+}
+
+.metric[data-tone='green'] strong {
+  color: #7fe0a3;
+}
+
+.metric[data-tone='rose'] strong {
+  color: #ff8b91;
+}
+
+.content-grid {
+  grid-template-columns: 1.4fr 1fr;
+  margin-top: 1rem;
+}
+
+.panel {
+  padding: 1.4rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-header h3 {
+  margin: 0.45rem 0 0;
+}
+
+.request-list,
+.focus-card-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.request-row,
+.focus-card {
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.request-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.request-row strong,
+.focus-title strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.request-meta {
+  display: grid;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+.status {
+  color: #f4bc74;
+}
+
+.focus-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.focus-card p {
+  margin: 0.7rem 0 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .page-grid,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
